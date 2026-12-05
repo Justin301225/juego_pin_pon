@@ -14,7 +14,6 @@ class GameSprite(sprite.Sprite):
     def reset(self):
         window.blit(self.image, (self.rect.x, self.rect.y))
 
-
 class Player(GameSprite):
     def update_r(self):
         keys = key.get_pressed()
@@ -33,7 +32,6 @@ class Player(GameSprite):
 
         elif keys[K_s] and self.rect.y < win_height - 150:
             self.rect.y += self.speed
-
 
 back = (200, 255, 255)
 win_width = 600
@@ -150,8 +148,8 @@ while game:
                 ganador = 1
 
         # Contadores
-        texto_contador1 = fuente.render(f'J1: {contador1}', True, (0, 0, 0))
-        texto_contador2 = fuente.render(f'J2: {contador2}', True, (0, 0, 0))
+        texto_contador1 = fuente.render(f'player1: {contador1}', True, (233, 176, 242))
+        texto_contador2 = fuente.render(f'player2: {contador2}', True, (148, 168, 208))
 
         window.blit(texto_contador1, (20, 10))
         window.blit(texto_contador2, (480, 10))
@@ -172,6 +170,10 @@ while game:
         elif ganador == 2:
             texto_pierde = lose1
             texto_gana = win2
+
+        # AGREGADO - MOSTRAR PUNTAJE FINAL
+        texto_puntaje_final = fuente.render(f'PUNTAJE FINAL  player1: {contador1}  -  player2: {contador2}', True, (250, 235, 155))
+        window.blit(texto_puntaje_final, (110, 100))
 
         window.blit(gracias_texto, (230, 150))
         window.blit(texto_gana, (120, 200))
